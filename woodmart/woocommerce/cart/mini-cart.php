@@ -29,10 +29,10 @@ do_action( 'woocommerce_before_mini_cart' ); ?>
 	<div class="wd-scroll-content">
 
 		<?php if ( WC()->cart && ! WC()->cart->is_empty() ) : ?>
-			
-			<ul class="cart_list product_list_widget woocommerce-mini-cart <?php echo esc_attr( $args['list_class'] ); ?>">
 
-				<?php
+		<ul class="cart_list product_list_widget woocommerce-mini-cart <?php echo esc_attr( $args['list_class'] ); ?>">
+
+			<?php
 					do_action( 'woocommerce_before_mini_cart_contents' );
 
 					$_i = 0;
@@ -54,9 +54,11 @@ do_action( 'woocommerce_before_mini_cart' ); ?>
 							$product_price     = apply_filters( 'woocommerce_cart_item_price', WC()->cart->get_product_price( $_product ), $cart_item, $cart_item_key );
 							$product_permalink = apply_filters( 'woocommerce_cart_item_permalink', $_product->is_visible() ? $_product->get_permalink( $cart_item ) : '', $cart_item, $cart_item_key );
 							?>
-							<li class="woocommerce-mini-cart-item <?php echo esc_attr( apply_filters( 'woocommerce_mini_cart_item_class', 'mini_cart_item', $cart_item, $cart_item_key ) ); ?>" data-key="<?php echo esc_attr( $cart_item_key ); ?>">
-								<a href="<?php echo esc_url( $product_permalink ); ?>" class="cart-item-link wd-fill"><?php esc_html_e('Show', 'woocommerce'); ?></a>
-								<?php
+			<li class="woocommerce-mini-cart-item <?php echo esc_attr( apply_filters( 'woocommerce_mini_cart_item_class', 'mini_cart_item', $cart_item, $cart_item_key ) ); ?>"
+				data-key="<?php echo esc_attr( $cart_item_key ); ?>">
+				<a href="<?php echo esc_url( $product_permalink ); ?>"
+					class="cart-item-link wd-fill"><?php esc_html_e('Show', 'woocommerce'); ?></a>
+				<?php
 									echo apply_filters( 'woocommerce_cart_item_remove_link', sprintf(
 										'<a href="%s" class="remove remove_from_cart_button" aria-label="%s" data-product_id="%s" data-cart_item_key="%s" data-product_sku="%s" data-success_message="%s">&times;</a>',
 										esc_url( wc_get_cart_remove_url( $cart_item_key ) ),
@@ -69,47 +71,47 @@ do_action( 'woocommerce_before_mini_cart' ); ?>
 										esc_attr( sprintf( __( '&ldquo;%s&rdquo; has been removed from your cart', 'woocommerce' ), wp_strip_all_tags( $product_name ) ) )
 									), $cart_item_key );
 								?>
-								<?php if ( empty( $product_permalink ) ) : ?>
-									<?php echo apply_filters( 'woocommerce_cart_item_thumbnail', $_product->get_image(), $cart_item, $cart_item_key ); ?>
-								<?php else : ?>
-									<a href="<?php echo esc_url( $product_permalink ); ?>" class="cart-item-image">
-										<?php echo apply_filters( 'woocommerce_cart_item_thumbnail', $_product->get_image(), $cart_item, $cart_item_key ); ?>
-									</a>
-								<?php endif; ?>
-								
-								<div class="cart-info">
-									<span class="wd-entities-title">
-										<?php echo $product_name; ?>
-									</span>
-									<?php if ( woodmart_get_opt( 'show_sku_in_mini_cart' ) ) : ?>
-										<div class="wd-product-detail wd-product-sku">
-											<span class="wd-label">
-												<?php esc_html_e( 'SKU:', 'woodmart' ); ?>
-											</span>
-											<span>
-												<?php if ( $_product->get_sku() ) : ?>
-													<?php echo esc_html( $_product->get_sku() ); ?>
-												<?php else : ?>
-													<?php esc_html_e( 'N/A', 'woocommerce' ); ?>
-												<?php endif; ?>
-											</span>
-										</div>
-									<?php endif; ?>
-									<?php if ( woodmart_get_opt( 'estimate_delivery_enabled' ) && woodmart_get_opt( 'estimate_delivery_show_on_mini_cart' ) ) : ?>
-										<?php Estimate_Delivery_Frontend::get_instance()->render_delivery_detail_on_cart( $cart_item, true ); ?>
-									<?php endif; ?>
-									<?php
+				<?php if ( empty( $product_permalink ) ) : ?>
+				<?php echo apply_filters( 'woocommerce_cart_item_thumbnail', $_product->get_image(), $cart_item, $cart_item_key ); ?>
+				<?php else : ?>
+				<a href="<?php echo esc_url( $product_permalink ); ?>" class="cart-item-image">
+					<?php echo apply_filters( 'woocommerce_cart_item_thumbnail', $_product->get_image(), $cart_item, $cart_item_key ); ?>
+				</a>
+				<?php endif; ?>
+
+				<div class="cart-info">
+					<span class="wd-entities-title">
+						<?php echo $product_name; ?>
+					</span>
+					<?php if ( woodmart_get_opt( 'show_sku_in_mini_cart' ) ) : ?>
+					<div class="wd-product-detail wd-product-sku">
+						<span class="wd-label">
+							<?php esc_html_e( 'SKU:', 'woodmart' ); ?>
+						</span>
+						<span>
+							<?php if ( $_product->get_sku() ) : ?>
+							<?php echo esc_html( $_product->get_sku() ); ?>
+							<?php else : ?>
+							<?php esc_html_e( 'N/A', 'woocommerce' ); ?>
+							<?php endif; ?>
+						</span>
+					</div>
+					<?php endif; ?>
+					<?php if ( woodmart_get_opt( 'estimate_delivery_enabled' ) && woodmart_get_opt( 'estimate_delivery_show_on_mini_cart' ) ) : ?>
+					<?php Estimate_Delivery_Frontend::get_instance()->render_delivery_detail_on_cart( $cart_item, true ); ?>
+					<?php endif; ?>
+					<?php
 										echo wc_get_formatted_cart_item_data( $cart_item );
 									?>
 
-									<div class="wd-mini-cart-item-quantity">
-										<?php
+					<div class="wd-mini-cart-item-quantity">
+						<?php
 										$show_quantity_input = ! $_product->is_sold_individually() && $_product->is_purchasable() && apply_filters( 'woodmart_show_widget_cart_item_quantity', true, $cart_item_key );
 										
 										if ( $show_quantity_input ) :
 										?>
-											<div class="wd-quantity-wrapper">
-												<?php
+						<div class="wd-quantity-wrapper">
+							<?php
 												woocommerce_quantity_input(
 													array(
 														'input_value' => $cart_item['quantity'],
@@ -121,33 +123,35 @@ do_action( 'woocommerce_before_mini_cart' ); ?>
 													$_product
 												);
 												?>
-											</div>
-											<span class="wd-mini-cart-item-price"><?php echo $product_price; ?></span>
-										<?php else : ?>
-											<?php echo apply_filters( 'woocommerce_widget_cart_item_quantity', '<span class="quantity">' . sprintf( '%s &times; %s', $cart_item['quantity'], $product_price ) . '</span>', $cart_item, $cart_item_key ); ?>
-										<?php endif; ?>
-									</div>
-								</div>
+						</div>
+						<span class="wd-mini-cart-item-price"><?php echo $product_price; ?></span>
+						<?php else : ?>
+						<?php echo apply_filters( 'woocommerce_widget_cart_item_quantity', '<span class="quantity">' . sprintf( '%s &times; %s', $cart_item['quantity'], $product_price ) . '</span>', $cart_item, $cart_item_key ); ?>
+						<?php endif; ?>
+					</div>
+				</div>
 
-							</li>
-							<?php
+			</li>
+			<?php
 						}
 					}
 
 					do_action( 'woocommerce_mini_cart_contents' );
 
 				?>
-			</ul>
+		</ul>
 		<?php else : ?>
 
-			<div class="wd-empty-mini-cart">
-				<p class="woocommerce-mini-cart__empty-message empty title"><?php esc_html_e( 'No products in the cart.', 'woocommerce' ); ?></p>
-				<?php if ( wc_get_page_id( 'shop' ) > 0 ) : ?>
-					<a class="btn wc-backward" href="<?php echo esc_url( apply_filters( 'woocommerce_return_to_shop_redirect', wc_get_page_permalink( 'shop' ) ) ); ?>">
-						<?php esc_html_e( 'Return To Shop', 'woodmart' ) ?>
-					</a>
-				<?php endif; ?>
-			</div>
+		<div class="wd-empty-mini-cart">
+			<p class="woocommerce-mini-cart__empty-message empty title">
+				<?php esc_html_e( 'No products in the cart.', 'woocommerce' ); ?></p>
+			<?php if ( wc_get_page_id( 'shop' ) > 0 ) : ?>
+			<a class="btn wc-backward"
+				href="<?php echo esc_url( apply_filters( 'woocommerce_return_to_shop_redirect', wc_get_page_permalink( 'shop' ) ) ); ?>">
+				<?php esc_html_e( 'Return To Shop', 'woodmart' ) ?>
+			</a>
+			<?php endif; ?>
+		</div>
 
 		<?php endif; ?>
 
@@ -157,11 +161,12 @@ do_action( 'woocommerce_before_mini_cart' ); ?>
 <div class="shopping-cart-widget-footer<?php echo ( WC()->cart->is_empty() ? ' wd-cart-empty' : '' ); ?>">
 	<?php if ( ! WC()->cart->is_empty() ) : ?>
 
-		<?php if ( function_exists( 'WC' ) && version_compare( WC()->version, '3.7.0', '<' ) ) : ?>
-			<p class="woocommerce-mini-cart__total total"><strong><?php esc_html_e( 'Subtotal', 'woocommerce' ); ?>:</strong> <?php echo WC()->cart->get_cart_subtotal(); ?></p>
-		<?php else : ?>
-			<p class="woocommerce-mini-cart__total total">
-				<?php
+	<?php if ( function_exists( 'WC' ) && version_compare( WC()->version, '3.7.0', '<' ) ) : ?>
+	<p class="woocommerce-mini-cart__total total"><strong><?php esc_html_e( 'Subtotal', 'woocommerce' ); ?>:</strong>
+		<?php echo WC()->cart->get_cart_subtotal(); ?></p>
+	<?php else : ?>
+	<p class="woocommerce-mini-cart__total total">
+		<?php
 				/**
 				 * Woocommerce_widget_shopping_cart_total hook.
 				 *
@@ -169,14 +174,15 @@ do_action( 'woocommerce_before_mini_cart' ); ?>
 				 */
 				do_action( 'woocommerce_widget_shopping_cart_total' );
 				?>
-			</p>
-		<?php endif; ?>
+	</p>
+	<?php endif; ?>
 
-		<?php do_action( 'woocommerce_widget_shopping_cart_before_buttons' ); ?>
+	<?php do_action( 'woocommerce_widget_shopping_cart_before_buttons' ); ?>
 
-		<p class="woocommerce-mini-cart__buttons buttons"><?php do_action( 'woocommerce_widget_shopping_cart_buttons' ); ?></p>
+	<p class="woocommerce-mini-cart__buttons buttons"><?php do_action( 'woocommerce_widget_shopping_cart_buttons' ); ?>
+	</p>
 
-		<?php do_action( 'woocommerce_widget_shopping_cart_after_buttons' ); ?>
+	<?php do_action( 'woocommerce_widget_shopping_cart_after_buttons' ); ?>
 
 	<?php endif; ?>
 

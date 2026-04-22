@@ -19,9 +19,6 @@ add_action( 'after_setup_theme', function() {
 	// Add our custom page title function (without checkout steps in banner)
 	add_action( 'woodmart_after_header', 'woodmart_child_page_title', 10 );
 	
-	// Add checkout steps to main content instead
-	add_action( 'woodmart_before_main_content', 'woodmart_child_checkout_steps_in_main', 10 );
-	
 }, 30 ); // Priority 30 to run after parent theme setup
 
 /**
@@ -181,22 +178,25 @@ function woodmart_child_page_title() {
 }
 
 /**
- * Display checkout steps in main content area
+ * Display checkout steps in main content area - for Cart page
  */
-function woodmart_child_checkout_steps_in_main() {
-	if ( ! woodmart_woocommerce_installed() ) {
-		return;
-	}
-
-	$is_cart_builder             = class_exists( 'XTS\Modules\Layouts\Main' ) && ( XTS\Modules\Layouts\Main::get_instance()->has_custom_layout( 'cart' ) || XTS\Modules\Layouts\Main::get_instance()->has_custom_layout( 'empty_cart' ) );
-	$is_checkout_form_builder    = class_exists( 'XTS\Modules\Layouts\Main' ) && XTS\Modules\Layouts\Main::get_instance()->has_custom_layout( 'checkout_form' );
-	$is_checkout_content_builder = class_exists( 'XTS\Modules\Layouts\Main' ) && XTS\Modules\Layouts\Main::get_instance()->has_custom_layout( 'checkout_content' );
-
-	if ( is_cart() || is_checkout() || $is_cart_builder || $is_checkout_content_builder || $is_checkout_form_builder ) {
-		if ( function_exists( 'woodmart_checkout_steps' ) ) {
-			echo '<div class="container">';
-			woodmart_checkout_steps();
-			echo '</div>';
-		}
+function woodmart_child_checkout_steps_cart() {
+	if ( function_exists( 'woodmart_checkout_steps' ) ) {
+		echo '<div class="container" style="margin-bottom: 30px;">';
+		woodmart_checkout_steps();
+		echo '</div>';
 	}
 }
+add_action( 'woocommerce_before_cart', 'woodmart_child_checkout_steps_cart', 5 );
+
+/**
+ * Display checkout steps in main content area - for Checkout page
+ */
+function woodmart_child_checkout_steps_checkout() {
+	if ( function_exists( 'woodmart_checkout_steps' ) ) {
+		echo '<div class="container" style="margin-bottom: 30px;">';
+		woodmart_checkout_steps();
+		echo '</div>';
+	}
+}
+add_action( 'woocommerce_before_checkout_form', 'woodmart_child_checkout_steps_checkout', 5 );

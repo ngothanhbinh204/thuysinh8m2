@@ -936,6 +936,14 @@ if ( ! function_exists( 'woodmart_page_top_part' ) ) {
 		class="wd-content-layout content-layout-wrapper<?php echo esc_attr( Registry::getInstance()->layout->get_main_container_class() ); ?>"
 		role="main" <?php echo wp_kses( $style_attr, true ); ?>>
 		<?php
+			/**
+			 * Hook woodmart_before_main_content.
+			 *
+			 * @hooked woodmart_checkout_steps_in_main - 10
+			 */
+			do_action( 'woodmart_before_main_content' );
+		?>
+		<?php
 	}
 }
 
@@ -1303,9 +1311,6 @@ if ( ! function_exists( 'woodmart_page_title' ) ) {
 	<div class="wd-page-title page-title <?php echo esc_attr( $title_class ); ?>"
 		style="<?php echo esc_attr( $style ); ?>">
 		<div class="container">
-			<?php if ( woodmart_woocommerce_installed() && ( is_cart() || is_checkout() || $is_cart_builder || $is_checkout_content_builder || $is_checkout_form_builder ) ) : ?>
-			<?php woodmart_checkout_steps(); ?>
-			<?php else : ?>
 			<?php if ( $is_product_builder || $page_title ) : ?>
 			<<?php echo esc_attr( $title_tag ); ?> class="entry-title title">
 				<?php echo esc_html( $title ); ?>
@@ -1316,7 +1321,6 @@ if ( ! function_exists( 'woodmart_page_title' ) ) {
 
 			<?php if ( $breadcrumbs ) : ?>
 			<?php woodmart_current_breadcrumbs( 'pages' ); ?>
-			<?php endif; ?>
 			<?php endif; ?>
 		</div>
 	</div>
@@ -1481,7 +1485,8 @@ if ( ! function_exists( 'woodmart_back_btn' ) ) {
 		woodmart_enqueue_js_script( 'back-history' );
 		?>
 	<div class="wd-back-btn wd-action-btn wd-style-icon<?php echo woodmart_get_old_classes( ' woodmart-back-btn' ); ?>">
-		<a href="#" rel="nofollow noopener" aria-label="<?php esc_attr_e( 'Go back', 'woodmart' ); ?>"></a></div>
+		<a href="#" rel="nofollow noopener" aria-label="<?php esc_attr_e( 'Go back', 'woodmart' ); ?>"></a>
+	</div>
 	<?php
 	}
 }
@@ -2421,4 +2426,29 @@ if ( ! function_exists( 'woodmart_scroll_top_btn' ) ) {
 	}
 
 	add_action( 'woodmart_before_wp_footer', 'woodmart_scroll_top_btn' );
+}
+
+// **********************************************************************//
+// ! Checkout steps in main content
+// **********************************************************************//
+
+if ( ! function_exists( 'woodmart_checkout_steps_in_main' ) ) {
+	/**
+	 * Display checkout steps in main content instead of page title banner.
+	 */
+	function woodmart_checkout_steps_in_main() {
+		if ( ! woodmart_woocommerce_installed() ) {
+			return;
+		}
+
+		$is_cart_builder             = Builder::get_instance()->has_custom_layout( 'cart' ) || Builder::get_instance()->has_custom_layout( 'empty_cart' );
+		$is_checkout_form_builder    = Builder::get_instance()->has_custom_layout( 'checkout_form' );
+		$is_checkout_content_builder = Builder::get_instance()->has_custom_layout( 'checkout_content' );
+
+		if ( is_cart() || is_checkout() || $is_cart_builder || $is_checkout_content_builder || $is_checkout_form_builder ) {
+			woodmart_checkout_steps();
+		}
+	}
+
+	add_action( 'woodmart_before_main_content', 'woodmart_checkout_steps_in_main', 10 );
 }

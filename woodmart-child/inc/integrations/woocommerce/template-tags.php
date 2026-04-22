@@ -77,10 +77,12 @@ if ( ! function_exists( 'woodmart_font_icon_preload' ) ) {
 		}
 
 		?>
-			<?php if ( woodmart_get_opt( 'font_icon_woff2_preload' ) ) : ?>
-				<link rel="preload" as="font" href="<?php echo esc_url( WOODMART_THEME_DIR ); ?>/fonts/<?php echo esc_attr($icon_font_name ); ?>.woff2?v=<?php echo esc_attr( $version ); ?>" type="font/woff2" crossorigin>
-			<?php endif; ?>
-		<?php
+<?php if ( woodmart_get_opt( 'font_icon_woff2_preload' ) ) : ?>
+<link rel="preload" as="font"
+	href="<?php echo esc_url( WOODMART_THEME_DIR ); ?>/fonts/<?php echo esc_attr($icon_font_name ); ?>.woff2?v=<?php echo esc_attr( $version ); ?>"
+	type="font/woff2" crossorigin>
+<?php endif; ?>
+<?php
 	}
 
 	add_action( 'wp_head', 'woodmart_font_icon_preload' );
@@ -110,22 +112,23 @@ if ( ! function_exists( 'woodmart_checkout_steps' ) ) {
 		woodmart_enqueue_inline_style( 'woo-mod-checkout-steps' );
 
 		?>
-			<ul class="wd-checkout-steps<?php echo woodmart_get_old_classes( ' woodmart-checkout-steps' ); ?>">
-				<li class="step-cart <?php echo ( is_cart() ) ? 'step-active' : 'step-inactive'; ?>">
-					<a href="<?php echo esc_url( wc_get_cart_url() ); ?>">
-						<span><?php esc_html_e( 'Shopping cart', 'woodmart' ); ?></span>
-					</a>
-				</li>
-				<li class="step-checkout <?php echo ( is_checkout() && ! is_order_received_page() ) ? 'step-active' : 'step-inactive'; ?>">
-					<a href="<?php echo esc_url( wc_get_checkout_url() ); ?>">
-						<span><?php esc_html_e( 'Checkout', 'woodmart' ); ?></span>
-					</a>
-				</li>
-				<li class="step-complete <?php echo ( is_order_received_page() ) ? 'step-active' : 'step-inactive'; ?>">
-					<span><?php esc_html_e( 'Order complete', 'woodmart' ); ?></span>
-				</li>
-			</ul>
-		<?php
+<ul class="wd-checkout-steps<?php echo woodmart_get_old_classes( ' woodmart-checkout-steps' ); ?>">
+	<li class="step-cart <?php echo ( is_cart() ) ? 'step-active' : 'step-inactive'; ?>">
+		<a href="<?php echo esc_url( wc_get_cart_url() ); ?>">
+			<span><?php esc_html_e( 'Shopping cart', 'woodmart' ); ?></span>
+		</a>
+	</li>
+	<li
+		class="step-checkout <?php echo ( is_checkout() && ! is_order_received_page() ) ? 'step-active' : 'step-inactive'; ?>">
+		<a href="<?php echo esc_url( wc_get_checkout_url() ); ?>">
+			<span><?php esc_html_e( 'Checkout', 'woodmart' ); ?></span>
+		</a>
+	</li>
+	<li class="step-complete <?php echo ( is_order_received_page() ) ? 'step-active' : 'step-inactive'; ?>">
+		<span><?php esc_html_e( 'Order complete', 'woodmart' ); ?></span>
+	</li>
+</ul>
+<?php
 	}
 }
 
@@ -248,46 +251,48 @@ if ( ! function_exists( 'woodmart_product_sale_countdown' ) ) {
 		}
 
 		?>
-		<?php if ( ! empty( $settings['title'] ) ) : ?>
-			<h4 class="wd-el-title title element-title">
-				<?php echo esc_html( $settings['title'] ); ?>
-			</h4>
-		<?php endif; ?>
-		<div class="wd-product-countdown wd-timer<?php echo esc_attr( $wrapper_classes ); ?>" data-end-date="<?php echo esc_attr( date( 'Y-m-d H:i:s', $sale_date_end ) ); ?>" data-timezone="<?php echo esc_attr( $timezone ); ?>">
-			<span class="wd-timer-days">
-				<span class="wd-timer-value">
-					0
-				</span>
-				<span class="wd-timer-text">
-					<?php esc_html_e( 'days', 'woodmart' ); ?>
-				</span>
-			</span>
-			<span class="wd-timer-hours">
-				<span class="wd-timer-value">
-					00
-				</span>
-				<span class="wd-timer-text">
-					<?php esc_html_e( 'hr', 'woodmart' ); ?>
-				</span>
-			</span>
-			<span class="wd-timer-min">
-				<span class="wd-timer-value">
-					00
-				</span>
-				<span class="wd-timer-text">
-					<?php esc_html_e( 'min', 'woodmart' ); ?>
-				</span>
-			</span>
-			<span class="wd-timer-sec">
-				<span class="wd-timer-value">
-					00
-				</span>
-				<span class="wd-timer-text">
-					<?php esc_html_e( 'sc', 'woodmart' ); ?>
-				</span>
-			</span>
-		</div>
-		<?php
+<?php if ( ! empty( $settings['title'] ) ) : ?>
+<h4 class="wd-el-title title element-title">
+	<?php echo esc_html( $settings['title'] ); ?>
+</h4>
+<?php endif; ?>
+<div class="wd-product-countdown wd-timer<?php echo esc_attr( $wrapper_classes ); ?>"
+	data-end-date="<?php echo esc_attr( date( 'Y-m-d H:i:s', $sale_date_end ) ); ?>"
+	data-timezone="<?php echo esc_attr( $timezone ); ?>">
+	<span class="wd-timer-days">
+		<span class="wd-timer-value">
+			0
+		</span>
+		<span class="wd-timer-text">
+			<?php esc_html_e( 'days', 'woodmart' ); ?>
+		</span>
+	</span>
+	<span class="wd-timer-hours">
+		<span class="wd-timer-value">
+			00
+		</span>
+		<span class="wd-timer-text">
+			<?php esc_html_e( 'hr', 'woodmart' ); ?>
+		</span>
+	</span>
+	<span class="wd-timer-min">
+		<span class="wd-timer-value">
+			00
+		</span>
+		<span class="wd-timer-text">
+			<?php esc_html_e( 'min', 'woodmart' ); ?>
+		</span>
+	</span>
+	<span class="wd-timer-sec">
+		<span class="wd-timer-value">
+			00
+		</span>
+		<span class="wd-timer-text">
+			<?php esc_html_e( 'sc', 'woodmart' ); ?>
+		</span>
+	</span>
+</div>
+<?php
 		// phpcs:enable
 	}
 }
@@ -326,12 +331,13 @@ if ( ! function_exists( 'woodmart_hover_image' ) ) {
 
 		if ( $hover_image != '' && woodmart_get_opt( 'hover_image' ) ) :
 			?>
-			<div class="hover-img">
-				<a href="<?php echo esc_url( get_permalink() ); ?>" aria-label="<?php esc_html_e( 'Product image', 'woodmart' ); ?>">
-					<?php echo woodmart_get_product_thumbnail( 'woocommerce_thumbnail', $attachment_ids[0] ); ?>
-				</a>
-			</div>
-			<?php
+<div class="hover-img">
+	<a href="<?php echo esc_url( get_permalink() ); ?>"
+		aria-label="<?php esc_html_e( 'Product image', 'woodmart' ); ?>">
+		<?php echo woodmart_get_product_thumbnail( 'woocommerce_thumbnail', $attachment_ids[0] ); ?>
+	</a>
+</div>
+<?php
 		endif;
 
 	}
@@ -377,10 +383,10 @@ if ( ! function_exists( 'woodmart_before_my_account_navigation' ) ) {
 		echo '<div class="wd-my-account-sidebar' . woodmart_get_old_classes( ' woodmart-my-account-sidebar' ) . '">';
 		if ( ! function_exists( 'woodmart_my_account_title' ) ) {
 			?>
-				<h3 class="woocommerce-MyAccount-title entry-title">
-					<?php echo get_the_title( wc_get_page_id( 'myaccount' ) ); ?>
-				</h3>
-			<?php
+<h3 class="woocommerce-MyAccount-title entry-title">
+	<?php echo get_the_title( wc_get_page_id( 'myaccount' ) ); ?>
+</h3>
+<?php
 		}
 	}
 
@@ -392,12 +398,12 @@ if ( ! function_exists( 'woodmart_after_my_account_navigation' ) ) {
 		$sidebar_name = 'sidebar-my-account';
 		if ( is_active_sidebar( $sidebar_name ) ) :
 			?>
-			<aside class="wd-sidebar sidebar-container">
-				<div class="widget-area">
-					<?php dynamic_sidebar( $sidebar_name ); ?>
-				</div>
-			</aside>
-			<?php
+<aside class="wd-sidebar sidebar-container">
+	<div class="widget-area">
+		<?php dynamic_sidebar( $sidebar_name ); ?>
+	</div>
+</aside>
+<?php
 		endif;
 		echo '</div>';
 	}
@@ -440,10 +446,10 @@ if ( ! function_exists( 'woodmart_product_video_button' ) ) {
 		woodmart_enqueue_js_script( 'product-video' );
 		woodmart_enqueue_inline_style( 'mfp-popup' );
 		?>
-			<div class="product-video-button wd-gallery-btn wd-action-btn wd-style-icon-bg-text wd-play-icon">
-				<a href="<?php echo esc_url( $video_url ); ?>"><span><?php esc_html_e( 'Watch video', 'woodmart' ); ?></span></a>
-			</div>
-		<?php
+<div class="product-video-button wd-gallery-btn wd-action-btn wd-style-icon-bg-text wd-play-icon">
+	<a href="<?php echo esc_url( $video_url ); ?>"><span><?php esc_html_e( 'Watch video', 'woodmart' ); ?></span></a>
+</div>
+<?php
 	}
 }
 
@@ -453,24 +459,26 @@ if ( ! function_exists( 'woodmart_product_zoom_button' ) ) {
 		woodmart_enqueue_inline_style( 'photoswipe' );
 		woodmart_enqueue_js_script( 'product-images' );
 		?>
-			<div class="wd-show-product-gallery-wrap wd-action-btn wd-style-icon-bg-text wd-gallery-btn"><a href="#" rel="nofollow" class="woodmart-show-product-gallery"><span><?php esc_html_e( 'Click to enlarge', 'woodmart' ); ?></span></a></div>
-		<?php
+<div class="wd-show-product-gallery-wrap wd-action-btn wd-style-icon-bg-text wd-gallery-btn"><a href="#" rel="nofollow"
+		class="woodmart-show-product-gallery"><span><?php esc_html_e( 'Click to enlarge', 'woodmart' ); ?></span></a>
+</div>
+<?php
 	}
 }
 
 if ( ! function_exists( 'woodmart_additional_galleries_open' ) ) {
 	function woodmart_additional_galleries_open() {
 		?>
-			<div class="product-additional-galleries">
-		<?php
+<div class="product-additional-galleries">
+	<?php
 	}
 }
 
 if ( ! function_exists( 'woodmart_additional_galleries_close' ) ) {
 	function woodmart_additional_galleries_close() {
 		?>
-			</div>
-		<?php
+</div>
+<?php
 	}
 }
 
@@ -525,9 +533,11 @@ if ( ! function_exists( 'woodmart_product_instagram' ) ) {
 			return;
 		}
 		?>
-			<div class="wd-product-instagram">
-				<p class="product-instagram-intro"><?php printf( wp_kses( __( 'Tag your photos with <span>%s</span> on Instagram.', 'woodmart' ), array( 'span' => array() ) ), $hashtag ); ?></p>
-				<?php
+<div class="wd-product-instagram">
+	<p class="product-instagram-intro">
+		<?php printf( wp_kses( __( 'Tag your photos with <span>%s</span> on Instagram.', 'woodmart' ), array( 'span' => array() ) ), $hashtag ); ?>
+	</p>
+	<?php
 				echo woodmart_shortcode_instagram(
 					array(
 						'username'    => esc_html( $hashtag ),
@@ -541,8 +551,8 @@ if ( ! function_exists( 'woodmart_product_instagram' ) ) {
 					)
 				);
 				?>
-			</div>
-		<?php
+</div>
+<?php
 	}
 }
 
@@ -572,10 +582,11 @@ if ( ! function_exists( 'woodmart_filter_buttons' ) ) {
 		}
 
 		?>
-			<div class="wd-filter-buttons wd-action-btn wd-style-text<?php echo esc_attr( $classes ); ?>"<?php echo wp_kses( $wrapper_attr, true ); ?>>
-				<a href="#" rel="nofollow" class="open-filters"><?php esc_html_e( 'Filters', 'woodmart' ); ?></a>
-			</div>
-		<?php
+<div class="wd-filter-buttons wd-action-btn wd-style-text<?php echo esc_attr( $classes ); ?>"
+	<?php echo wp_kses( $wrapper_attr, true ); ?>>
+	<a href="#" rel="nofollow" class="open-filters"><?php esc_html_e( 'Filters', 'woodmart' ); ?></a>
+</div>
+<?php
 	}
 }
 
@@ -623,8 +634,8 @@ if ( ! function_exists( 'woodmart_empty_cart_text' ) ) {
 
 		if ( ! empty( $empty_cart_text ) ) {
 			?>
-				<div class="wd-empty-page-text">
-				<?php
+<div class="wd-empty-page-text">
+	<?php
 				echo wp_kses(
 					$empty_cart_text,
 					array(
@@ -640,8 +651,8 @@ if ( ! function_exists( 'woodmart_empty_cart_text' ) ) {
 					)
 				);
 				?>
-			</div>
-			<?php
+</div>
+<?php
 		}
 	}
 }
@@ -658,8 +669,8 @@ if ( ! function_exists( 'woodmart_open_table_wrapper_div' ) ) {
 
 		ob_start();
 		?>
-		<div class="wd-table-wrapper<?php echo esc_html( $classes ); ?>">
-		<?php
+<div class="wd-table-wrapper<?php echo esc_html( $classes ); ?>">
+	<?php
 
 		echo ob_get_clean(); // phpcs:ignore.
 	}
@@ -694,10 +705,11 @@ if ( ! function_exists( 'woodmart_show_sidebar_btn' ) ) {
 		woodmart_enqueue_js_script( 'hidden-sidebar' );
 
 		?>
-			<div class="wd-show-sidebar-btn wd-action-btn wd-style-text wd-burger-icon<?php echo woodmart_get_old_classes( ' woodmart-show-sidebar-btn' ); ?>">
-				<a href="#" rel="nofollow"><?php esc_html_e( 'Show sidebar', 'woodmart' ); ?></a>
-			</div>
-		<?php
+	<div
+		class="wd-show-sidebar-btn wd-action-btn wd-style-text wd-burger-icon<?php echo woodmart_get_old_classes( ' woodmart-show-sidebar-btn' ); ?>">
+		<a href="#" rel="nofollow"><?php esc_html_e( 'Show sidebar', 'woodmart' ); ?></a>
+	</div>
+	<?php
 
 	}
 }
@@ -713,13 +725,13 @@ if ( ! function_exists( 'woodmart_products_per_page_select' ) ) {
 
 		?>
 
-		<div class="wd-products-per-page<?php echo woodmart_get_old_classes( ' woodmart-products-per-page' ); ?>">
-			<span class="wd-label per-page-title">
-				<?php esc_html_e( 'Show', 'woodmart' ); ?>
-			</span>
+	<div class="wd-products-per-page<?php echo woodmart_get_old_classes( ' woodmart-products-per-page' ); ?>">
+		<span class="wd-label per-page-title">
+			<?php esc_html_e( 'Show', 'woodmart' ); ?>
+		</span>
 
-			<?php foreach ( $products_per_page_options as $key => $value ) : ?>
-				<?php
+		<?php foreach ( $products_per_page_options as $key => $value ) : ?>
+		<?php
 				$classes = '';
 				$args    = array(
 					'per_page' => $value,
@@ -735,18 +747,19 @@ if ( ! function_exists( 'woodmart_products_per_page_select' ) ) {
 					$classes .= ' current-variation';
 				}
 				?>
-				<a rel="nofollow noopener" href="<?php echo esc_url( $link ); ?>" class="per-page-variation<?php echo esc_attr( $classes ); ?>">
-					<span>
-						<?php
+		<a rel="nofollow noopener" href="<?php echo esc_url( $link ); ?>"
+			class="per-page-variation<?php echo esc_attr( $classes ); ?>">
+			<span>
+				<?php
 						$text = '%s';
 						esc_html( printf( $text, $value == -1 ? esc_html__( 'All', 'woodmart' ) : $value ) );
 						?>
-					</span>
-				</a>
-				<span class="per-page-border"></span>
-			<?php endforeach; ?>
-		</div>
-		<?php
+			</span>
+		</a>
+		<span class="per-page-border"></span>
+		<?php endforeach; ?>
+	</div>
+	<?php
 	}
 
 	add_action( 'woocommerce_before_shop_loop', 'woodmart_products_per_page_select', 25 );
@@ -770,9 +783,10 @@ if ( ! function_exists( 'woodmart_products_view_select' ) ) {
 		}
 
 		?>
-		<div class="wd-products-shop-view<?php echo woodmart_get_old_classes( ' woodmart-products-shop-view' ); ?> <?php echo esc_attr( 'products-view-' . $shop_view ); ?>">
-			<?php if ( 'grid' !== $shop_view || ( isset( $settings['products_columns_variations'] ) && in_array( 'list', $settings['products_columns_variations'], true ) ) ) : ?>
-				<?php
+	<div
+		class="wd-products-shop-view<?php echo woodmart_get_old_classes( ' woodmart-products-shop-view' ); ?> <?php echo esc_attr( 'products-view-' . $shop_view ); ?>">
+		<?php if ( 'grid' !== $shop_view || ( isset( $settings['products_columns_variations'] ) && in_array( 'list', $settings['products_columns_variations'], true ) ) ) : ?>
+		<?php
 				$classes = '';
 				$args    = array(
 					'shop_view' => 'list',
@@ -789,12 +803,14 @@ if ( ! function_exists( 'woodmart_products_view_select' ) ) {
 				$link = add_query_arg( $args, woodmart_shop_page_link( true ) );
 				?>
 
-				<a rel="nofollow noopener" href="<?php echo esc_url( $link ); ?>" class="shop-view per-row-list<?php echo esc_attr( $classes ); ?>" aria-label="<?php esc_attr_e( 'List view', 'woodmart' ); ?>"></a>
-			<?php endif ?>
+		<a rel="nofollow noopener" href="<?php echo esc_url( $link ); ?>"
+			class="shop-view per-row-list<?php echo esc_attr( $classes ); ?>"
+			aria-label="<?php esc_attr_e( 'List view', 'woodmart' ); ?>"></a>
+		<?php endif ?>
 
-			<?php if ( $per_row_selector && $per_row_options ) : ?>
-				<?php foreach ( $products_per_row_options as $key => $value ) : ?>
-					<?php
+		<?php if ( $per_row_selector && $per_row_options ) : ?>
+		<?php foreach ( $products_per_row_options as $key => $value ) : ?>
+		<?php
 					if ( 0 === $value || 'list' === $value ) {
 						continue;
 					}
@@ -818,12 +834,14 @@ if ( ! function_exists( 'woodmart_products_view_select' ) ) {
 					$link = add_query_arg( $args, woodmart_shop_page_link( true ) );
 					?>
 
-					<?php /* translators: %s: Grid view value */ ?>
-					<a rel="nofollow noopener" href="<?php echo esc_url( $link ); ?>" class="shop-view<?php echo esc_attr( $classes ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Grid view %s', 'woodmart' ), $value ) ); ?>"></a>
-				<?php endforeach; ?>
-			<?php endif ?>
-		</div>
-		<?php
+		<?php /* translators: %s: Grid view value */ ?>
+		<a rel="nofollow noopener" href="<?php echo esc_url( $link ); ?>"
+			class="shop-view<?php echo esc_attr( $classes ); ?>"
+			aria-label="<?php echo esc_attr( sprintf( __( 'Grid view %s', 'woodmart' ), $value ) ); ?>"></a>
+		<?php endforeach; ?>
+		<?php endif ?>
+	</div>
+	<?php
 	}
 
 	add_action( 'woocommerce_before_shop_loop', 'woodmart_products_view_select', 27 );
@@ -1003,8 +1021,8 @@ if ( ! function_exists( 'woodmart_product_categories_nav' ) ) {
 			woodmart_enqueue_js_script( 'categories-menu' );
 		}
 		?>
-			<?php if ( in_array( $mobile_categories_layout, array( 'accordion', 'side-hidden' ), true ) ) : ?>
-				<?php
+	<?php if ( in_array( $mobile_categories_layout, array( 'accordion', 'side-hidden' ), true ) ) : ?>
+	<?php
 				$opener_categories_classes = woodmart_get_old_classes( ' woodmart-show-categories' );
 
 				if ( 'side-hidden' === $mobile_categories_layout ) {
@@ -1012,45 +1030,49 @@ if ( ! function_exists( 'woodmart_product_categories_nav' ) ) {
 				}
 				?>
 
-				<div class="wd-btn-show-cat wd-action-btn wd-style-text<?php echo esc_attr( $opener_categories_classes ); ?>">
-					<a href="#" rel="nofollow">
-						<?php echo esc_html__( 'Categories', 'woodmart' ); ?>
-					</a>
-				</div>
-			<?php endif; ?>
+	<div class="wd-btn-show-cat wd-action-btn wd-style-text<?php echo esc_attr( $opener_categories_classes ); ?>">
+		<a href="#" rel="nofollow">
+			<?php echo esc_html__( 'Categories', 'woodmart' ); ?>
+		</a>
+	</div>
+	<?php endif; ?>
 
-			<?php if ( 'side-hidden' === $mobile_categories_layout && ( $settings['mobile_categories_close_btn'] && 'no' !== $settings['mobile_categories_close_btn'] ) ) : ?>
-				<div class="wd-heading">
-					<div class="close-side-widget wd-action-btn wd-style-text wd-cross-icon">
-						<a href="#" rel="nofollow">
-							<?php esc_html_e( 'Close', 'woodmart' ); ?>
-						</a>
-					</div>
-				</div>
-			<?php endif; ?>
+	<?php if ( 'side-hidden' === $mobile_categories_layout && ( $settings['mobile_categories_close_btn'] && 'no' !== $settings['mobile_categories_close_btn'] ) ) : ?>
+	<div class="wd-heading">
+		<div class="close-side-widget wd-action-btn wd-style-text wd-cross-icon">
+			<a href="#" rel="nofollow">
+				<?php esc_html_e( 'Close', 'woodmart' ); ?>
+			</a>
+		</div>
+	</div>
+	<?php endif; ?>
 
-			<ul class="wd-nav-product-cat wd-active wd-nav wd-gap-m wd-style-underline<?php echo esc_attr( $class ); ?>" <?php echo esc_attr( $data_attrs ); ?>>
-				<?php if ( apply_filters( 'woodmart_show_all_products_button_in_categories_nav', false ) ) : ?>
-					<li class="cat-link shop-all-link">
-					<a class="category-nav-link <?php echo 'side-hidden' === $mobile_categories_layout ? 'woodmart-nav-link' : ''; ?>" href="<?php echo esc_url( $shop_link ); ?>">
-							<span class="nav-link-summary<?php echo esc_attr( woodmart_get_old_classes( ' category-summary' ) ); ?>">
-								<span class="nav-link-text<?php echo esc_attr( woodmart_get_old_classes( ' category-name' ) ); ?>">
-									<?php echo esc_html__( 'All', 'woodmart' ); ?>
-								</span>
-								<span class="nav-link-count<?php echo esc_attr( woodmart_get_old_classes( ' category-products-count' ) ); ?>">
-									<?php echo esc_html__( 'products', 'woodmart' ); ?>
-								</span>
-							</span>
-						</a>
-					</li>
-				<?php endif; ?>
-				<?php if ( $show_subcategories ) : ?>
-					<?php woodmart_show_category_ancestors( $settings ); ?>
-				<?php else : ?>
-					<?php wp_list_categories( $list_args ); ?>
-				<?php endif; ?>
-			</ul>
-		<?php
+	<ul class="wd-nav-product-cat wd-active wd-nav wd-gap-m wd-style-underline<?php echo esc_attr( $class ); ?>"
+		<?php echo esc_attr( $data_attrs ); ?>>
+		<?php if ( apply_filters( 'woodmart_show_all_products_button_in_categories_nav', false ) ) : ?>
+		<li class="cat-link shop-all-link">
+			<a class="category-nav-link <?php echo 'side-hidden' === $mobile_categories_layout ? 'woodmart-nav-link' : ''; ?>"
+				href="<?php echo esc_url( $shop_link ); ?>">
+				<span
+					class="nav-link-summary<?php echo esc_attr( woodmart_get_old_classes( ' category-summary' ) ); ?>">
+					<span class="nav-link-text<?php echo esc_attr( woodmart_get_old_classes( ' category-name' ) ); ?>">
+						<?php echo esc_html__( 'All', 'woodmart' ); ?>
+					</span>
+					<span
+						class="nav-link-count<?php echo esc_attr( woodmart_get_old_classes( ' category-products-count' ) ); ?>">
+						<?php echo esc_html__( 'products', 'woodmart' ); ?>
+					</span>
+				</span>
+			</a>
+		</li>
+		<?php endif; ?>
+		<?php if ( $show_subcategories ) : ?>
+		<?php woodmart_show_category_ancestors( $settings ); ?>
+		<?php else : ?>
+		<?php wp_list_categories( $list_args ); ?>
+		<?php endif; ?>
+	</ul>
+	<?php
 	}
 }
 
@@ -1155,13 +1177,13 @@ if ( ! class_exists( 'WOODMART_Walker_Category' ) ) {
 
 			ob_start();
 			?>
-			<<?php echo $tag; ?> class="wd-drilldown-back">
-				<span class="wd-nav-opener"></span>
-				<a href="#">
-					<?php esc_html_e( 'Back', 'woodmart' ); ?>
-				</a>
-			</<?php echo $tag; ?>>
-			<?php
+	<<?php echo $tag; ?> class="wd-drilldown-back">
+		<span class="wd-nav-opener"></span>
+		<a href="#">
+			<?php esc_html_e( 'Back', 'woodmart' ); ?>
+		</a>
+	</<?php echo $tag; ?>>
+	<?php
 			return ob_get_clean();
 		}
 
@@ -1414,10 +1436,10 @@ if ( ! function_exists( 'woodmart_product_categories' ) ) {
 		}
 
 		?>
-		<div class="wd-product-cats<?php echo woodmart_get_old_classes( ' woodmart-product-cats' ); ?>">
-			<?php echo implode( ', ', $links ); // phpcs:ignore ?>
-		</div>
-		<?php
+	<div class="wd-product-cats<?php echo woodmart_get_old_classes( ' woodmart-product-cats' ); ?>">
+		<?php echo implode( ', ', $links ); // phpcs:ignore ?>
+	</div>
+	<?php
 	}
 }
 
@@ -1458,8 +1480,10 @@ if ( ! function_exists( 'woodmart_cart_count' ) ) {
 
 		$count = WC()->cart->get_cart_contents_count();
 		?>
-		<span class="wd-cart-number wd-tools-count<?php echo woodmart_get_old_classes( ' woodmart-cart-number' ); ?>"><?php echo esc_html( $count ); ?> <span><?php echo esc_html( _n( 'item', 'items', $count, 'woodmart' ) ); ?></span></span>
-		<?php
+	<span
+		class="wd-cart-number wd-tools-count<?php echo woodmart_get_old_classes( ' woodmart-cart-number' ); ?>"><?php echo esc_html( $count ); ?>
+		<span><?php echo esc_html( _n( 'item', 'items', $count, 'woodmart' ) ); ?></span></span>
+	<?php
 	}
 }
 
@@ -1470,8 +1494,9 @@ if ( ! function_exists( 'woodmart_cart_subtotal' ) ) {
 		}
 
 		?>
-		<span class="wd-cart-subtotal<?php echo woodmart_get_old_classes( ' woodmart-cart-subtotal' ); ?>"><?php echo WC()->cart->get_cart_subtotal(); ?></span>
-		<?php
+	<span
+		class="wd-cart-subtotal<?php echo woodmart_get_old_classes( ' woodmart-cart-subtotal' ); ?>"><?php echo WC()->cart->get_cart_subtotal(); ?></span>
+	<?php
 	}
 }
 
@@ -1576,14 +1601,15 @@ if ( ! function_exists( 'woodmart_my_account_links' ) ) {
 			return;
 		}
 		?>
-		<div class="wd-my-account-links wd-grid-g<?php echo woodmart_get_old_classes( ' woodmart-my-account-links' ); ?>">
-			<?php foreach ( wc_get_account_menu_items() as $endpoint => $label ) : ?>
-				<div class="<?php echo esc_attr( $endpoint ); ?>-link">
-					<a href="<?php echo esc_url( wc_get_account_endpoint_url( $endpoint ) ); ?>"><?php echo esc_html( $label ); ?></a>
-				</div>
-			<?php endforeach; ?>
+	<div class="wd-my-account-links wd-grid-g<?php echo woodmart_get_old_classes( ' woodmart-my-account-links' ); ?>">
+		<?php foreach ( wc_get_account_menu_items() as $endpoint => $label ) : ?>
+		<div class="<?php echo esc_attr( $endpoint ); ?>-link">
+			<a
+				href="<?php echo esc_url( wc_get_account_endpoint_url( $endpoint ) ); ?>"><?php echo esc_html( $label ); ?></a>
 		</div>
-		<?php
+		<?php endforeach; ?>
+	</div>
+	<?php
 	}
 	add_action( 'woocommerce_account_dashboard', 'woodmart_my_account_links', 10 );
 }
@@ -1670,16 +1696,16 @@ if ( ! function_exists( 'woodmart_get_product_attributes_label' ) ) {
 if ( ! function_exists( 'woodmart_before_add_to_cart_area' ) ) {
 	function woodmart_before_add_to_cart_area() {
 		?>
-			<?php if ( woodmart_get_opt( 'content_before_add_to_cart' ) || woodmart_get_opt( 'before_add_to_cart_html_block' ) ) : ?>
-				<div class="wd-before-add-to-cart wd-entry-content">
-					<?php if ( 'text' === woodmart_get_opt( 'before_add_to_cart_content_type', 'text' ) ) : ?>
-						<?php echo do_shortcode( woodmart_get_opt( 'content_before_add_to_cart' ) ); ?>
-					<?php else : ?>
-						<?php echo woodmart_get_html_block( woodmart_get_opt( 'before_add_to_cart_html_block' ) ); ?>
-					<?php endif; ?>
-				</div>
-			<?php endif; ?>
-		<?php
+	<?php if ( woodmart_get_opt( 'content_before_add_to_cart' ) || woodmart_get_opt( 'before_add_to_cart_html_block' ) ) : ?>
+	<div class="wd-before-add-to-cart wd-entry-content">
+		<?php if ( 'text' === woodmart_get_opt( 'before_add_to_cart_content_type', 'text' ) ) : ?>
+		<?php echo do_shortcode( woodmart_get_opt( 'content_before_add_to_cart' ) ); ?>
+		<?php else : ?>
+		<?php echo woodmart_get_html_block( woodmart_get_opt( 'before_add_to_cart_html_block' ) ); ?>
+		<?php endif; ?>
+	</div>
+	<?php endif; ?>
+	<?php
 	}
 
 	add_action( 'woocommerce_single_product_summary', 'woodmart_before_add_to_cart_area', 25 );
@@ -1693,16 +1719,16 @@ if ( ! function_exists( 'woodmart_before_add_to_cart_area' ) ) {
 if ( ! function_exists( 'woodmart_after_add_to_cart_area' ) ) {
 	function woodmart_after_add_to_cart_area() {
 		?>
-		<?php if ( woodmart_get_opt( 'content_after_add_to_cart' ) || woodmart_get_opt( 'after_add_to_cart_html_block' ) ) : ?>
-			<div class="wd-after-add-to-cart wd-entry-content">
-				<?php if ( 'text' === woodmart_get_opt( 'after_add_to_cart_content_type', 'text' ) ) : ?>
-					<?php echo do_shortcode( woodmart_get_opt( 'content_after_add_to_cart' ) ); ?>
-				<?php else : ?>
-					<?php echo woodmart_get_html_block( woodmart_get_opt( 'after_add_to_cart_html_block' ) ); ?>
-				<?php endif; ?>
-			</div>
+	<?php if ( woodmart_get_opt( 'content_after_add_to_cart' ) || woodmart_get_opt( 'after_add_to_cart_html_block' ) ) : ?>
+	<div class="wd-after-add-to-cart wd-entry-content">
+		<?php if ( 'text' === woodmart_get_opt( 'after_add_to_cart_content_type', 'text' ) ) : ?>
+		<?php echo do_shortcode( woodmart_get_opt( 'content_after_add_to_cart' ) ); ?>
+		<?php else : ?>
+		<?php echo woodmart_get_html_block( woodmart_get_opt( 'after_add_to_cart_html_block' ) ); ?>
 		<?php endif; ?>
-		<?php
+	</div>
+	<?php endif; ?>
+	<?php
 	}
 
 	add_action( 'woocommerce_single_product_summary', 'woodmart_after_add_to_cart_area', 31 );
@@ -1739,10 +1765,10 @@ if ( ! function_exists( 'woodmart_clear_filters_btn' ) ) {
 				$reset_url = add_query_arg( 'post_type', wc_clean( wp_unslash( $_GET['post_type'] ) ), $reset_url );
 			}
 			?>
-				<div class="wd-clear-filters wd-action-btn wd-style-text wd-cross-icon">
-					<a href="<?php echo esc_url( $reset_url ); ?>"><?php echo esc_html__( 'Clear filters', 'woodmart' ); ?></a>
-				</div>
-			<?php
+	<div class="wd-clear-filters wd-action-btn wd-style-text wd-cross-icon">
+		<a href="<?php echo esc_url( $reset_url ); ?>"><?php echo esc_html__( 'Clear filters', 'woodmart' ); ?></a>
+	</div>
+	<?php
 		}
 	}
 }
@@ -1769,36 +1795,39 @@ if ( ! function_exists( 'woodmart_sticky_single_add_to_cart' ) ) {
 		}
 
 		?>
-			<div class="wd-sticky-btn<?php echo woodmart_get_old_classes( ' woodmart-sticky-btn' ); ?>">
-				<div class="wd-sticky-btn-container container<?php echo woodmart_get_old_classes( ' woodmart-sticky-btn-container' ); ?>">
-					<div class="wd-sticky-btn-content<?php echo woodmart_get_old_classes( ' woodmart-sticky-btn-content' ); ?>">
-						<div class="wd-sticky-btn-thumbnail<?php echo woodmart_get_old_classes( ' woodmart-sticky-btn-thumbnail' ); ?>">
-							<?php echo woocommerce_get_product_thumbnail(); ?>
-						</div>
-						<div class="wd-sticky-btn-info<?php echo woodmart_get_old_classes( ' woodmart-sticky-btn-info' ); ?>">
-							<h4 class="wd-entities-title"><?php the_title(); ?></h4>
-							<?php echo wc_get_rating_html( $product->get_average_rating() ); ?>
-						</div>
-					</div>
-					<div class="wd-sticky-btn-cart wd-product-type-<?php echo esc_attr( $product->get_type() ); ?>">
-						<span class="price"><?php echo $product->get_price_html(); // phpcs:ignore ?></span>
-						<?php if ( $product->is_type( 'simple' ) ) : ?>
-							<?php woocommerce_simple_add_to_cart(); ?>
-						<?php elseif ( $product->is_type( 'external' ) ) : ?>
-							<?php woocommerce_external_add_to_cart(); ?>
-						<?php else : ?>
-							<a href="<?php echo esc_url( $product->add_to_cart_url() ); ?>" class="wd-sticky-add-to-cart button alt<?php echo woodmart_get_old_classes( ' woodmart-sticky-add-to-cart' ); ?>">
-								<?php echo true == $product->is_type( 'variable' ) ? esc_html__( 'Select options', 'woodmart' ) : $product->single_add_to_cart_text(); ?>
-							</a>
-							<?php Quick_Buy::get_instance()->output_quick_buy_button(); ?>
-						<?php endif; ?>
-
-						<?php do_action( 'woodmart_sticky_atc_actions' ); ?>
-					</div>
-
+	<div class="wd-sticky-btn<?php echo woodmart_get_old_classes( ' woodmart-sticky-btn' ); ?>">
+		<div
+			class="wd-sticky-btn-container container<?php echo woodmart_get_old_classes( ' woodmart-sticky-btn-container' ); ?>">
+			<div class="wd-sticky-btn-content<?php echo woodmart_get_old_classes( ' woodmart-sticky-btn-content' ); ?>">
+				<div
+					class="wd-sticky-btn-thumbnail<?php echo woodmart_get_old_classes( ' woodmart-sticky-btn-thumbnail' ); ?>">
+					<?php echo woocommerce_get_product_thumbnail(); ?>
+				</div>
+				<div class="wd-sticky-btn-info<?php echo woodmart_get_old_classes( ' woodmart-sticky-btn-info' ); ?>">
+					<h4 class="wd-entities-title"><?php the_title(); ?></h4>
+					<?php echo wc_get_rating_html( $product->get_average_rating() ); ?>
 				</div>
 			</div>
-		<?php
+			<div class="wd-sticky-btn-cart wd-product-type-<?php echo esc_attr( $product->get_type() ); ?>">
+				<span class="price"><?php echo $product->get_price_html(); // phpcs:ignore ?></span>
+				<?php if ( $product->is_type( 'simple' ) ) : ?>
+				<?php woocommerce_simple_add_to_cart(); ?>
+				<?php elseif ( $product->is_type( 'external' ) ) : ?>
+				<?php woocommerce_external_add_to_cart(); ?>
+				<?php else : ?>
+				<a href="<?php echo esc_url( $product->add_to_cart_url() ); ?>"
+					class="wd-sticky-add-to-cart button alt<?php echo woodmart_get_old_classes( ' woodmart-sticky-add-to-cart' ); ?>">
+					<?php echo true == $product->is_type( 'variable' ) ? esc_html__( 'Select options', 'woodmart' ) : $product->single_add_to_cart_text(); ?>
+				</a>
+				<?php Quick_Buy::get_instance()->output_quick_buy_button(); ?>
+				<?php endif; ?>
+
+				<?php do_action( 'woodmart_sticky_atc_actions' ); ?>
+			</div>
+
+		</div>
+	</div>
+	<?php
 	}
 	add_action( 'woodmart_before_wp_footer', 'woodmart_sticky_single_add_to_cart', 999 );
 }
@@ -1868,36 +1897,36 @@ if ( ! function_exists( 'woodmart_sticky_sidebar_button' ) ) {
 		}
 		?>
 
-		<?php if ( $is_shop && ( ( ! Builder::get_instance()->has_custom_layout( 'shop_archive' ) && $sticky_filter_button && ( woodmart_get_opt( 'shop_hide_sidebar' ) || woodmart_get_opt( 'shop_hide_sidebar_tablet' ) ) ) || ( Builder::get_instance()->has_custom_layout( 'shop_archive' ) && ! empty( Builder_Data::get_instance()->get_data( 'wd_show_sticky_sidebar_button' ) ) && $toolbar ) ) ) : ?>
-			<?php woodmart_enqueue_inline_style( 'mod-sticky-sidebar-opener' ); ?>
+	<?php if ( $is_shop && ( ( ! Builder::get_instance()->has_custom_layout( 'shop_archive' ) && $sticky_filter_button && ( woodmart_get_opt( 'shop_hide_sidebar' ) || woodmart_get_opt( 'shop_hide_sidebar_tablet' ) ) ) || ( Builder::get_instance()->has_custom_layout( 'shop_archive' ) && ! empty( Builder_Data::get_instance()->get_data( 'wd_show_sticky_sidebar_button' ) ) && $toolbar ) ) ) : ?>
+	<?php woodmart_enqueue_inline_style( 'mod-sticky-sidebar-opener' ); ?>
 
-			<?php $classes .= woodmart_get_old_classes( ' shop-sidebar-opener' ); ?>
-			<div class="<?php echo esc_attr( $classes ); ?> wd-filter-icon">
-				<a href="#" rel="nofollow">
-					<?php if ( $toolbar ) : ?>
-						<span class="wd-tools-icon"></span>
-					<?php endif; ?>
-					<span class="<?php echo esc_attr( $label_classes ); ?>">
-						<?php esc_html_e( 'Filters', 'woodmart' ); ?>
-					</span>
-				</a>
-			</div>
-		<?php elseif ( ( ! $is_shop && $off_canvas_sidebar && ( ! is_singular( 'product' ) || ! Builder::get_instance()->has_custom_layout( 'single_product' ) ) ) || Builder::get_instance()->has_custom_layout( 'single_product' ) && ! empty( Builder_Data::get_instance()->get_data( 'wd_show_sticky_sidebar_button' ) ) && $toolbar ) : ?>
-			<?php woodmart_enqueue_inline_style( 'mod-sticky-sidebar-opener' ); ?>
+	<?php $classes .= woodmart_get_old_classes( ' shop-sidebar-opener' ); ?>
+	<div class="<?php echo esc_attr( $classes ); ?> wd-filter-icon">
+		<a href="#" rel="nofollow">
+			<?php if ( $toolbar ) : ?>
+			<span class="wd-tools-icon"></span>
+			<?php endif; ?>
+			<span class="<?php echo esc_attr( $label_classes ); ?>">
+				<?php esc_html_e( 'Filters', 'woodmart' ); ?>
+			</span>
+		</a>
+	</div>
+	<?php elseif ( ( ! $is_shop && $off_canvas_sidebar && ( ! is_singular( 'product' ) || ! Builder::get_instance()->has_custom_layout( 'single_product' ) ) ) || Builder::get_instance()->has_custom_layout( 'single_product' ) && ! empty( Builder_Data::get_instance()->get_data( 'wd_show_sticky_sidebar_button' ) ) && $toolbar ) : ?>
+	<?php woodmart_enqueue_inline_style( 'mod-sticky-sidebar-opener' ); ?>
 
-			<div class="<?php echo esc_attr( $classes ); ?>">
-				<a href="#" rel="nofollow">
-					<?php if ( $toolbar ) : ?>
-						<span class="wd-tools-icon"></span>
-					<?php endif; ?>
-					<span class="<?php echo esc_attr( $label_classes ); ?>">
-						<?php esc_html_e( 'Sidebar', 'woodmart' ); ?>
-					</span>
-				</a>
-			</div>
-		<?php endif; ?>
+	<div class="<?php echo esc_attr( $classes ); ?>">
+		<a href="#" rel="nofollow">
+			<?php if ( $toolbar ) : ?>
+			<span class="wd-tools-icon"></span>
+			<?php endif; ?>
+			<span class="<?php echo esc_attr( $label_classes ); ?>">
+				<?php esc_html_e( 'Sidebar', 'woodmart' ); ?>
+			</span>
+		</a>
+	</div>
+	<?php endif; ?>
 
-		<?php
+	<?php
 	}
 
 	add_action( 'woodmart_before_wp_footer', 'woodmart_sticky_sidebar_button', 200 );
@@ -2121,10 +2150,10 @@ if ( ! function_exists( 'woodmart_header_block_wishlist' ) ) {
 		ob_start();
 		if ( woodmart_woocommerce_installed() && woodmart_get_opt( 'wishlist', 1 ) ) :
 			?>
-			<a href="<?php echo esc_url( woodmart_get_wishlist_page_url() ); ?>" class="woodmart-nav-link">
-				<span class="nav-link-text"><?php esc_html_e( 'Wishlist', 'woodmart' ); ?></span>
-			</a>
-			<?php
+	<a href="<?php echo esc_url( woodmart_get_wishlist_page_url() ); ?>" class="woodmart-nav-link">
+		<span class="nav-link-text"><?php esc_html_e( 'Wishlist', 'woodmart' ); ?></span>
+	</a>
+	<?php
 		endif;
 		return ob_get_clean();
 	}
@@ -2143,13 +2172,13 @@ if ( ! function_exists( 'woodmart_get_my_account_menu' ) ) {
 		if ( ! empty( $settings ) && ! empty( $settings['burger'] ) && ! empty( $settings['burger']['menu_layout'] ) && 'drilldown' === $settings['burger']['menu_layout'] ) {
 			ob_start();
 			?>
-			<li class="wd-drilldown-back">
-				<span class="wd-nav-opener"></span>
-				<a href="#">
-					<?php esc_html_e( 'Back', 'woodmart' ); ?>
-				</a>
-			</li>
-			<?php
+	<li class="wd-drilldown-back">
+		<span class="wd-nav-opener"></span>
+		<a href="#">
+			<?php esc_html_e( 'Back', 'woodmart' ); ?>
+		</a>
+	</li>
+	<?php
 			$out .= ob_get_clean();
 		}
 
@@ -2219,7 +2248,7 @@ if ( ! function_exists( 'woodmart_login_form' ) ) {
 
 		ob_start();
 		?>
-			<form method="post" class="login woocommerce-form woocommerce-form-login
+	<form method="post" class="login woocommerce-form woocommerce-form-login
 			<?php
 			if ( $hidden ) {
 				echo 'hidden-form';}
@@ -2227,41 +2256,55 @@ if ( ! function_exists( 'woodmart_login_form' ) ) {
 			" <?php echo ( ! empty( $action ) ) ? 'action="' . esc_url( $action ) . '"' : ''; ?> <?php
 			if ( $hidden ) {
 				echo 'style="display:none;"';}
-			?>
-			>
+			?>>
 
-				<?php do_action( 'woocommerce_login_form_start' ); ?>
+		<?php do_action( 'woocommerce_login_form_start' ); ?>
 
-				<?php echo true == $message ? wpautop( wptexturize( $message ) ) : ''; ?>
+		<?php echo true == $message ? wpautop( wptexturize( $message ) ) : ''; ?>
 
-				<p class="woocommerce-FormRow woocommerce-FormRow--wide form-row form-row-wide form-row-username">
-					<label for="username"><?php esc_html_e( 'Username or email address', 'woocommerce' ); ?>&nbsp;<span class="required" aria-hidden="true">*</span><span class="screen-reader-text"><?php esc_html_e( 'Required', 'woocommerce' ); ?></span></label>
-					<input type="text" class="woocommerce-Input woocommerce-Input--text input-text" name="username" id="username" value="<?php echo ( ! empty( $_POST['username'] ) ) ? esc_attr( $_POST['username'] ) : ''; ?>" /><?php //@codingStandardsIgnoreLine ?>
-				</p>
-				<p class="woocommerce-FormRow woocommerce-FormRow--wide form-row form-row-wide form-row-password">
-					<label for="password"><?php esc_html_e( 'Password', 'woodmart' ); ?>&nbsp;<span class="required" aria-hidden="true">*</span><span class="screen-reader-text"><?php esc_html_e( 'Required', 'woocommerce' ); ?></span></label>
-					<input class="woocommerce-Input woocommerce-Input--text input-text" type="password" name="password" id="password" autocomplete="current-password" />
-				</p>
+		<p class="woocommerce-FormRow woocommerce-FormRow--wide form-row form-row-wide form-row-username">
+			<label for="username"><?php esc_html_e( 'Username or email address', 'woocommerce' ); ?>&nbsp;<span
+					class="required" aria-hidden="true">*</span><span
+					class="screen-reader-text"><?php esc_html_e( 'Required', 'woocommerce' ); ?></span></label>
+			<input type="text" class="woocommerce-Input woocommerce-Input--text input-text" name="username"
+				id="username"
+				value="<?php echo ( ! empty( $_POST['username'] ) ) ? esc_attr( $_POST['username'] ) : ''; ?>" /><?php //@codingStandardsIgnoreLine ?>
+		</p>
+		<p class="woocommerce-FormRow woocommerce-FormRow--wide form-row form-row-wide form-row-password">
+			<label for="password"><?php esc_html_e( 'Password', 'woodmart' ); ?>&nbsp;<span class="required"
+					aria-hidden="true">*</span><span
+					class="screen-reader-text"><?php esc_html_e( 'Required', 'woocommerce' ); ?></span></label>
+			<input class="woocommerce-Input woocommerce-Input--text input-text" type="password" name="password"
+				id="password" autocomplete="current-password" />
+		</p>
 
-				<?php do_action( 'woocommerce_login_form' ); ?>
+		<?php do_action( 'woocommerce_login_form' ); ?>
 
-				<p class="form-row">
-					<?php wp_nonce_field( 'woocommerce-login', 'woocommerce-login-nonce' ); ?>
-					<?php if ( $redirect ) : ?>
-						<input type="hidden" name="redirect" value="<?php echo esc_url( $redirect ); ?>" />
-					<?php endif ?>
-					<button type="submit" class="button woocommerce-button woocommerce-form-login__submit<?php echo esc_attr( function_exists( 'wc_wp_theme_get_element_class_name') && wc_wp_theme_get_element_class_name( 'button' ) ? ' ' . wc_wp_theme_get_element_class_name( 'button' ) : '' ); ?>" name="login" value="<?php esc_attr_e( 'Log in', 'woodmart' ); ?>"><?php esc_html_e( 'Log in', 'woodmart' ); ?></button>
-				</p>
+		<p class="form-row">
+			<?php wp_nonce_field( 'woocommerce-login', 'woocommerce-login-nonce' ); ?>
+			<?php if ( $redirect ) : ?>
+			<input type="hidden" name="redirect" value="<?php echo esc_url( $redirect ); ?>" />
+			<?php endif ?>
+			<button type="submit"
+				class="button woocommerce-button woocommerce-form-login__submit<?php echo esc_attr( function_exists( 'wc_wp_theme_get_element_class_name') && wc_wp_theme_get_element_class_name( 'button' ) ? ' ' . wc_wp_theme_get_element_class_name( 'button' ) : '' ); ?>"
+				name="login"
+				value="<?php esc_attr_e( 'Log in', 'woodmart' ); ?>"><?php esc_html_e( 'Log in', 'woodmart' ); ?></button>
+		</p>
 
-				<p class="login-form-footer">
-					<a href="<?php echo esc_url( wp_lostpassword_url() ); ?>" class="woocommerce-LostPassword lost_password"><?php esc_html_e( 'Lost your password?', 'woodmart' ); ?></a>
-					<label class="woocommerce-form__label woocommerce-form__label-for-checkbox woocommerce-form-login__rememberme">
-						<input class="woocommerce-form__input woocommerce-form__input-checkbox" name="rememberme" type="checkbox" value="forever" title="<?php esc_attr_e( 'Remember me', 'woodmart' ); ?>" aria-label="<?php esc_attr_e( 'Remember me', 'woodmart' ); ?>" /> <span><?php esc_html_e( 'Remember me', 'woodmart' ); ?></span>
-					</label>
-				</p>
+		<p class="login-form-footer">
+			<a href="<?php echo esc_url( wp_lostpassword_url() ); ?>"
+				class="woocommerce-LostPassword lost_password"><?php esc_html_e( 'Lost your password?', 'woodmart' ); ?></a>
+			<label
+				class="woocommerce-form__label woocommerce-form__label-for-checkbox woocommerce-form-login__rememberme">
+				<input class="woocommerce-form__input woocommerce-form__input-checkbox" name="rememberme"
+					type="checkbox" value="forever" title="<?php esc_attr_e( 'Remember me', 'woodmart' ); ?>"
+					aria-label="<?php esc_attr_e( 'Remember me', 'woodmart' ); ?>" />
+				<span><?php esc_html_e( 'Remember me', 'woodmart' ); ?></span>
+			</label>
+		</p>
 
-				<?php if ( class_exists( 'WOODMART_Auth' ) && ( ( ! empty( $fb_app_id ) && ! empty( $fb_app_secret ) ) || ( ! empty( $goo_app_id ) && ! empty( $goo_app_secret ) ) || ( ! empty( $vk_app_id ) && ! empty( $vk_app_secret ) ) ) ) : ?>
-					<?php
+		<?php if ( class_exists( 'WOODMART_Auth' ) && ( ( ! empty( $fb_app_id ) && ! empty( $fb_app_secret ) ) || ( ! empty( $goo_app_id ) && ! empty( $goo_app_secret ) ) || ( ! empty( $vk_app_id ) && ! empty( $vk_app_secret ) ) ) ) : ?>
+		<?php
 						$social_url = add_query_arg( array( 'social_auth' => '{{SOCIAL}}' ), wc_get_page_permalink( 'myaccount' ) );
 
 						if ( is_checkout() ) {
@@ -2270,30 +2313,34 @@ if ( ! function_exists( 'woodmart_login_form' ) ) {
 
 						woodmart_enqueue_inline_style( 'woo-opt-social-login' );
 					?>
-					<p class="title wd-login-divider<?php echo woodmart_get_old_classes( ' wood-login-divider' ); ?>"><span><?php esc_html_e( 'Or login with', 'woodmart' ); ?></span></p>
-					<div class="wd-social-login">
-						<?php if ( ! empty( $fb_app_id ) && ! empty( $fb_app_secret ) ) : ?>
-							<a href="<?php echo esc_url( str_replace( '{{SOCIAL}}', 'facebook', $social_url ) ); ?>" class="login-fb-link btn">
-								<?php esc_html_e( 'Facebook', 'woodmart' ); ?>
-							</a>
-						<?php endif ?>
-						<?php if ( ! empty( $goo_app_id ) && ! empty( $goo_app_secret ) ) : ?>
-							<a href="<?php echo esc_url( str_replace( '{{SOCIAL}}', 'google', $social_url ) ); ?>" class="login-goo-link btn">
-								<?php esc_html_e( 'Google', 'woodmart' ); ?>
-							</a>
-						<?php endif ?>
-						<?php if ( ! empty( $vk_app_id ) && ! empty( $vk_app_secret ) ) : ?>
-							<a href="<?php echo esc_url( str_replace( '{{SOCIAL}}', 'vkontakte', $social_url ) ); ?>" class="login-vk-link btn">
-								<?php esc_html_e( 'VKontakte', 'woodmart' ); ?>
-							</a>
-						<?php endif ?>
-					</div>
-				<?php endif ?>
+		<p class="title wd-login-divider<?php echo woodmart_get_old_classes( ' wood-login-divider' ); ?>">
+			<span><?php esc_html_e( 'Or login with', 'woodmart' ); ?></span></p>
+		<div class="wd-social-login">
+			<?php if ( ! empty( $fb_app_id ) && ! empty( $fb_app_secret ) ) : ?>
+			<a href="<?php echo esc_url( str_replace( '{{SOCIAL}}', 'facebook', $social_url ) ); ?>"
+				class="login-fb-link btn">
+				<?php esc_html_e( 'Facebook', 'woodmart' ); ?>
+			</a>
+			<?php endif ?>
+			<?php if ( ! empty( $goo_app_id ) && ! empty( $goo_app_secret ) ) : ?>
+			<a href="<?php echo esc_url( str_replace( '{{SOCIAL}}', 'google', $social_url ) ); ?>"
+				class="login-goo-link btn">
+				<?php esc_html_e( 'Google', 'woodmart' ); ?>
+			</a>
+			<?php endif ?>
+			<?php if ( ! empty( $vk_app_id ) && ! empty( $vk_app_secret ) ) : ?>
+			<a href="<?php echo esc_url( str_replace( '{{SOCIAL}}', 'vkontakte', $social_url ) ); ?>"
+				class="login-vk-link btn">
+				<?php esc_html_e( 'VKontakte', 'woodmart' ); ?>
+			</a>
+			<?php endif ?>
+		</div>
+		<?php endif ?>
 
-				<?php do_action( 'woocommerce_login_form_end' ); ?>
-			</form>
+		<?php do_action( 'woocommerce_login_form_end' ); ?>
+	</form>
 
-		<?php
+	<?php
 
 		if ( $echo ) {
 			echo ob_get_clean();
@@ -2334,16 +2381,16 @@ if ( ! function_exists( 'woodmart_cart_side_widget' ) ) {
 		woodmart_enqueue_inline_style( 'widget-shopping-cart' );
 		woodmart_enqueue_inline_style( 'widget-product-list' );
 		?>
-			<div class="cart-widget-side wd-side-hidden<?php echo esc_attr( $wrapper_classes ); ?>">
-				<div class="wd-heading">
-					<span class="title"><?php esc_html_e( 'Shopping cart', 'woodmart' ); ?></span>
-					<div class="close-side-widget wd-action-btn wd-style-text wd-cross-icon">
-						<a href="#" rel="nofollow"><?php esc_html_e( 'Close', 'woodmart' ); ?></a>
-					</div>
-				</div>
-				<?php the_widget( 'WC_Widget_Cart', 'title=' ); ?>
+	<div class="cart-widget-side wd-side-hidden<?php echo esc_attr( $wrapper_classes ); ?>">
+		<div class="wd-heading">
+			<span class="title"><?php esc_html_e( 'Shopping cart', 'woodmart' ); ?></span>
+			<div class="close-side-widget wd-action-btn wd-style-text wd-cross-icon">
+				<a href="#" rel="nofollow"><?php esc_html_e( 'Close', 'woodmart' ); ?></a>
 			</div>
-		<?php
+		</div>
+		<?php the_widget( 'WC_Widget_Cart', 'title=' ); ?>
+	</div>
+	<?php
 	}
 
 	add_action( 'woodmart_before_wp_footer', 'woodmart_cart_side_widget', 140 );
@@ -2382,26 +2429,27 @@ if ( ! function_exists( 'woodmart_sidebar_login_form' ) ) {
 		woodmart_enqueue_inline_style( 'header-my-account-sidebar' );
 		woodmart_enqueue_inline_style( 'woo-mod-login-form' );
 		?>
-			<div class="login-form-side wd-side-hidden woocommerce<?php echo esc_attr( $wrapper_classes ); ?>">
-				<div class="wd-heading">
-					<span class="title"><?php esc_html_e( 'Sign in', 'woodmart' ); ?></span>
-					<div class="close-side-widget wd-action-btn wd-style-text wd-cross-icon">
-						<a href="#" rel="nofollow"><?php esc_html_e( 'Close', 'woodmart' ); ?></a>
-					</div>
-				</div>
-
-				<?php if ( ! is_checkout() ) : ?>
-					<?php woocommerce_output_all_notices(); ?>
-				<?php endif; ?>
-
-				<?php woodmart_login_form( true, $action_url, false, true, $redirect_url ); ?>
-
-				<div class="create-account-question">
-					<p><?php esc_html_e( 'No account yet?', 'woodmart' ); ?></p>
-					<a href="<?php echo esc_url( add_query_arg( 'action', 'register', $account_link ) ); ?>" class="btn create-account-button"><?php esc_html_e( 'Create an Account', 'woodmart' ); ?></a>
-				</div>
+	<div class="login-form-side wd-side-hidden woocommerce<?php echo esc_attr( $wrapper_classes ); ?>">
+		<div class="wd-heading">
+			<span class="title"><?php esc_html_e( 'Sign in', 'woodmart' ); ?></span>
+			<div class="close-side-widget wd-action-btn wd-style-text wd-cross-icon">
+				<a href="#" rel="nofollow"><?php esc_html_e( 'Close', 'woodmart' ); ?></a>
 			</div>
-		<?php
+		</div>
+
+		<?php if ( ! is_checkout() ) : ?>
+		<?php woocommerce_output_all_notices(); ?>
+		<?php endif; ?>
+
+		<?php woodmart_login_form( true, $action_url, false, true, $redirect_url ); ?>
+
+		<div class="create-account-question">
+			<p><?php esc_html_e( 'No account yet?', 'woodmart' ); ?></p>
+			<a href="<?php echo esc_url( add_query_arg( 'action', 'register', $account_link ) ); ?>"
+				class="btn create-account-button"><?php esc_html_e( 'Create an Account', 'woodmart' ); ?></a>
+		</div>
+	</div>
+	<?php
 	}
 
 	add_action( 'woodmart_before_wp_footer', 'woodmart_sidebar_login_form', 160 );
@@ -2475,10 +2523,10 @@ if ( ! function_exists( 'woodmart_wc_empty_cart_message' ) ) {
 		woodmart_enqueue_inline_style( 'woo-page-empty-page' );
 
 		?>
-		<p class="cart-empty wd-empty-page wc-empty-cart-message">
-			<?php echo wp_kses_post( apply_filters( 'wc_empty_cart_message', __( 'Your cart is currently empty.', 'woocommerce' ) ) ); ?>
-		</p>
-		<?php
+	<p class="cart-empty wd-empty-page wc-empty-cart-message">
+		<?php echo wp_kses_post( apply_filters( 'wc_empty_cart_message', __( 'Your cart is currently empty.', 'woocommerce' ) ) ); ?>
+	</p>
+	<?php
 	}
 
 	add_action( 'woocommerce_cart_is_empty', 'woodmart_wc_empty_cart_message', 10 );
@@ -2503,15 +2551,15 @@ if ( ! function_exists( 'woodmart_product_sku' ) ) {
 		}
 
 		?>
-		<div class="wd-product-detail wd-product-sku">
-			<span class="wd-label">
-				<?php echo esc_html__( 'SKU:', 'woodmart' ); ?>
-			</span>
-			<span>
-				<?php echo esc_html( $sku ); ?>
-			</span>
-		</div>
-		<?php
+	<div class="wd-product-detail wd-product-sku">
+		<span class="wd-label">
+			<?php echo esc_html__( 'SKU:', 'woodmart' ); ?>
+		</span>
+		<span>
+			<?php echo esc_html( $sku ); ?>
+		</span>
+	</div>
+	<?php
 	}
 }
 
@@ -2551,8 +2599,9 @@ if ( ! function_exists( 'woodmart_stock_status_after_title' ) ) {
 		woodmart_enqueue_inline_style( 'woo-mod-stock-status' );
 
 		?>
-			<p class="wd-product-stock <?php echo esc_attr( $wrapper_class ); ?>"><?php echo esc_html( $stock_status_text ); ?></p>
-		<?php
+	<p class="wd-product-stock <?php echo esc_attr( $wrapper_class ); ?>"><?php echo esc_html( $stock_status_text ); ?>
+	</p>
+	<?php
 	}
 }
 
@@ -2595,21 +2644,22 @@ if ( ! function_exists( 'woodmart_get_product_rating' ) ) {
 
 		ob_start();
 		?>
-		<?php if ( woodmart_get_opt( 'show_reviews_count' ) && wc_reviews_enabled() ) : ?>
-			<div class="wd-star-rating">
+	<?php if ( woodmart_get_opt( 'show_reviews_count' ) && wc_reviews_enabled() ) : ?>
+	<div class="wd-star-rating">
 		<?php endif; ?>
 
 		<?php /* translators: %s: average rating */ ?>
-		<div class="<?php echo esc_attr( $star_rating_classes ); ?>" role="img" aria-label="<?php echo esc_attr( sprintf( __( 'Rated %s out of 5', 'woocommerce' ), $rating ) ); ?>">
+		<div class="<?php echo esc_attr( $star_rating_classes ); ?>" role="img"
+			aria-label="<?php echo esc_attr( sprintf( __( 'Rated %s out of 5', 'woocommerce' ), $rating ) ); ?>">
 			<?php echo wp_kses( $star_rating_html, true ); ?>
 		</div>
 
 		<?php woodmart_show_reviews_count(); ?>
 
 		<?php if ( woodmart_get_opt( 'show_reviews_count' ) && wc_reviews_enabled() ) : ?>
-			</div>
-		<?php endif; ?>
-		<?php
+	</div>
+	<?php endif; ?>
+	<?php
 
 		return apply_filters( 'woocommerce_product_get_rating_html', ob_get_clean(), $rating, 0 );
 	}
@@ -2625,10 +2675,10 @@ if ( ! function_exists( 'woodmart_get_star_rating_html' ) ) {
 	function woodmart_get_star_rating_html( $rating ) {
 		ob_start();
 		?>
-		<span style="width:<?php echo esc_attr( ( (float) $rating / 5 ) * 100 ); ?>%">
-			<?php echo wp_kses( sprintf( esc_html__( 'Rated %s out of 5', 'woocommerce' ), '<strong class="rating">' . esc_html( $rating ) . '</strong>' ), true ); ?>
-		</span>
-		<?php
+	<span style="width:<?php echo esc_attr( ( (float) $rating / 5 ) * 100 ); ?>%">
+		<?php echo wp_kses( sprintf( esc_html__( 'Rated %s out of 5', 'woocommerce' ), '<strong class="rating">' . esc_html( $rating ) . '</strong>' ), true ); ?>
+	</span>
+	<?php
 
 		return apply_filters( 'woocommerce_get_star_rating_html', ob_get_clean(), $rating, 0 );
 	}
@@ -2644,10 +2694,10 @@ if ( ! function_exists( 'woodmart_get_simple_star_rating_html' ) ) {
 	function woodmart_get_simple_star_rating_html( $rating ) {
 		ob_start();
 		?>
-		<div>
-			<?php echo $rating > 0 ? esc_html( $rating ) : ''; ?>
-		</div>
-		<?php
+	<div>
+		<?php echo $rating > 0 ? esc_html( $rating ) : ''; ?>
+	</div>
+	<?php
 
 		return apply_filters( 'woocommerce_get_star_rating_html', ob_get_clean(), $rating, 0 );
 	}
@@ -2673,9 +2723,9 @@ if ( ! function_exists( 'woodmart_show_reviews_count' ) ) {
 			return;
 		}
 		?>
-		<a href="<?php echo esc_url( $review_url ); ?>" class="woocommerce-review-link" rel="nofollow">
-			(<?php echo esc_html( $review_count ); ?>)
-		</a>
-		<?php
+	<a href="<?php echo esc_url( $review_url ); ?>" class="woocommerce-review-link" rel="nofollow">
+		(<?php echo esc_html( $review_count ); ?>)
+	</a>
+	<?php
 	}
 }

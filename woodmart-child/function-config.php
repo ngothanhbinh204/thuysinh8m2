@@ -19,3 +19,6 @@ require_once get_theme_file_path('/inc-custom/checkout-steps-override.php');
 
 // Custom checkout modifications (shipping, discount, button text)
 require_once get_theme_file_path('/inc-custom/checkout-custom.php');
+
+// Custom checkout fields (merge name, reorder, shipping zones)
+require_once get_theme_file_path('/inc-custom/checkout-fields-custom.php');

@@ -1,0 +1,274 @@
+/**
+ * Custom Checkout Styles
+ */
+
+/* ==================================
+   1. FULL NAME FIELD STYLING
+   ================================== */
+#billing_full_name_field {
+    width: 100% !important;
+    clear: both !important;
+}
+
+#billing_full_name_field input {
+    font-size: 15px;
+    padding: 12px 15px;
+}
+
+/* ==================================
+   2. FIELD REORDERING & SPACING
+   ================================== */
+.woocommerce-billing-fields .form-row {
+    margin-bottom: 20px;
+}
+
+/* Email and Phone full width */
+#billing_email_field,
+#billing_phone_field {
+    width: 100% !important;
+    clear: both !important;
+}
+
+/* ==================================
+   3. STATE & CITY DROPDOWN
+   ================================== */
+#billing_state_field select,
+#billing_city_field select {
+    height: auto;
+    padding: 12px 15px;
+    font-size: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#billing_state_field,
+#billing_city_field {
+    width: 100% !important;
+    clear: both !important;
+}
+
+/* ==================================
+   4. STORE PICKUP INFO BOX
+   ================================== */
+.store-pickup-info {
+    background: #f9f9f9;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.store-pickup-info h4 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.store-pickup-info p {
+    margin: 0 0 12px 0;
+    line-height: 1.8;
+    color: #555;
+}
+
+.store-pickup-info p:last-child {
+    margin-bottom: 0;
+}
+
+.store-pickup-info strong {
+    color: #333;
+    font-weight: 600;
+}
+
+/* Store pickup note box */
+.store-pickup-info .pickup-note {
+    background: #fff3cd;
+    border-left: 3px solid #ffc107;
+    padding: 10px 15px;
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.store-pickup-info .pickup-note strong {
+    color: #856404;
+}
+
+/* ==================================
+   5. SHIPPING METHOD NOTES
+   ================================== */
+.shipping-note {
+    display: block;
+    color: #999 !important;
+    font-style: italic;
+    font-size: 12px;
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+/* Shipping method radio buttons */
+.woocommerce-shipping-methods li {
+    margin-bottom: 12px;
+}
+
+.woocommerce-shipping-methods label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* ==================================
+   6. CHECKOUT ORDER REVIEW
+   ================================== */
+.checkout-order-review {
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+}
+
+/* ==================================
+   7. RESPONSIVE - MOBILE
+   ================================== */
+@media (max-width: 768px) {
+    .woocommerce-billing-fields .form-row,
+    #billing_full_name_field,
+    #billing_email_field,
+    #billing_phone_field,
+    #billing_state_field,
+    #billing_city_field {
+        width: 100% !important;
+        float: none !important;
+    }
+    
+    .store-pickup-info {
+        padding: 15px;
+    }
+    
+    .store-pickup-info h4 {
+        font-size: 15px;
+    }
+    
+    .store-pickup-info p {
+        font-size: 14px;
+    }
+}
+
+/* ==================================
+   8. FORM VALIDATION ERRORS
+   ================================== */
+.woocommerce-invalid input,
+.woocommerce-invalid select,
+.woocommerce-invalid textarea {
+    border-color: #e74c3c !important;
+}
+
+.woocommerce-error {
+    background: #f8d7da;
+    border-left: 3px solid #e74c3c;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    color: #721c24;
+}
+
+/* ==================================
+   9. LOADING STATES
+   ================================== */
+.woocommerce-checkout .blockUI.blockOverlay {
+    background: rgba(255, 255, 255, 0.8) !important;
+}
+
+.woocommerce form .form-row.processing {
+    opacity: 0.6;
+}
+
+/* ==================================
+   10. CUSTOM LABELS
+   ================================== */
+.woocommerce-billing-fields label,
+.woocommerce-shipping-fields label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.woocommerce-billing-fields label abbr,
+.woocommerce-shipping-fields label abbr {
+    color: #e74c3c;
+    border: none;
+    text-decoration: none;
+}
+
+/* ==================================
+   11. PLACEHOLDER STYLES
+   ================================== */
+.woocommerce-billing-fields input::placeholder,
+.woocommerce-billing-fields select::placeholder,
+.woocommerce-billing-fields textarea::placeholder {
+    color: #999;
+    opacity: 1;
+}
+
+/* ==================================
+   12. FOCUS STATES
+   ================================== */
+.woocommerce-billing-fields input:focus,
+.woocommerce-billing-fields select:focus,
+.woocommerce-billing-fields textarea:focus {
+    border-color: #4CAF50;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.1);
+}
+
+/* ==================================
+   13. SHIPPING ZONE INDICATORS
+   ================================== */
+.shipping-zone-badge {
+    display: inline-block;
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* ==================================
+   14. BUTTON STYLES (Chốt đơn)
+   ================================== */
+#place_order {
+    background: #4CAF50;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+#place_order:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+#place_order:active {
+    transform: translateY(0);
+}
+
+/* ==================================
+   15. CHECKOUT STEPS SPACING
+   ================================== */
+.wd-checkout-steps {
+    margin-bottom: 30px !important;
+}

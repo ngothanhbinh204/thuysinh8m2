@@ -3,8 +3,17 @@
  * Custom Checkout Modifications
  * 
  * 1. Shipping methods: Add 2 options (Giao hàng tận nơi / Nhận tại cửa hàng)
- * 2. Add discount row after totals (Ưu đãi + "online3" styled like voucher)
+ * 2. Add discount: Áp dụng giảm giá tự động (Ưu đãi ONLINE + %)
  * 3. Change checkout button text: "Tiến hành thanh toán" → "Chốt đơn"
+ * 
+ * =====================================================
+ * CÁCH CHỈNH SỬA % GIẢM GIÁ:
+ * =====================================================
+ * Vào: WooCommerce → Settings → General
+ * Tìm field: "Ưu đãi Online (%)"
+ * Nhập số % (ví dụ: 3 = giảm 3%, 9 = giảm 9%)
+ * Bấm "Save changes"
+ * =====================================================
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -34,19 +43,12 @@ function custom_shipping_methods( $rates, $package ) {
 }
 
 // ============================================================================
-// 2. ADD DISCOUNT ROW - Thêm dòng ưu đãi sau tổng tiền
+// 2. ADD DISCOUNT - Áp dụng giảm giá tự động cho đơn hàng
 // ============================================================================
 
 /**
- * Add custom discount row in cart totals and checkout
+ * Apply discount to cart based on settings
  */
-add_action( 'woocommerce_cart_totals_after_order_total', 'add_online_discount_row' );
-add_action( 'woocommerce_review_order_after_order_total', 'add_online_discount_row' );
-
-// Cách làm: Tính discount dựa trên cart total, sau đó hiển thị dòng mới trong bảng totals
-// Tùy chọn: Nếu muốn apply discount thực sự vào cart
-// Uncomment đoạn code dưới đây:
-
 add_action( 'woocommerce_cart_calculate_fees', 'apply_online_discount_to_cart' );
 function apply_online_discount_to_cart() {
 	if ( is_admin() && ! defined( 'DOING_AJAX' ) ) {
@@ -54,15 +56,59 @@ function apply_online_discount_to_cart() {
 	}
 
 	$cart_total = WC()->cart->get_subtotal();
-	$discount_percent = 3; // Edit giá trị này
+	$discount_percent = get_online_discount_percent(); // Đọc từ settings
 	$discount_amount = $cart_total * ( $discount_percent / 100 );
 	
 	if ( $discount_amount > 0 ) {
+		// Không dùng HTML ở đây vì WooCommerce sẽ escape
 		WC()->cart->add_fee( 
-			'Ưu đãi ONLINE' . $discount_percent, 
+			'Ưu đãi ONLINE' . number_format( $discount_percent, 0 ), 
 			-$discount_amount 
 		);
 	}
+}
+
+/**
+ * Add badge HTML to discount fee label using JavaScript
+ * WooCommerce escape HTML trong add_fee(), nên dùng JS để thêm HTML sau khi render
+ */
+add_action( 'wp_footer', 'add_badge_to_discount_fee_js' );
+function add_badge_to_discount_fee_js() {
+	if ( ! is_cart() && ! is_checkout() ) {
+		return;
+	}
+	
+	$discount_percent = get_online_discount_percent();
+	?>
+<script type="text/javascript">
+jQuery(document).ready(function($) {
+	function addBadgeToDiscount() {
+		// Tìm tất cả th trong fee row có text "Ưu đãi ONLINE"
+		$('.cart_totals tr.fee th, .shop_table tr.fee th, .woocommerce-checkout-review-order-table tr.fee th')
+			.each(function() {
+				var $th = $(this);
+				var text = $th.text();
+
+				// Nếu chứa "Ưu đãi ONLINE" + số
+				if (text.indexOf('Ưu đãi ONLINE') !== -1) {
+					// Replace text với HTML có badge
+					var newHtml =
+						'Ưu đãi <span class="online-badge-inline">ONLINE<?php echo number_format( $discount_percent, 0 ); ?></span>';
+					$th.html(newHtml);
+				}
+			});
+	}
+
+	// Run on page load
+	addBadgeToDiscount();
+
+	// Run lại khi WooCommerce update cart/checkout (AJAX)
+	$(document.body).on('updated_cart_totals updated_checkout', function() {
+		addBadgeToDiscount();
+	});
+});
+</script>
+<?php
 }
 
 
@@ -121,57 +167,51 @@ function add_online_discount_setting( $settings ) {
 }
 
 /**
- * Version 2: Sử dụng giá trị từ settings
+ * Get discount percent from settings
  */
 function get_online_discount_percent() {
 	$discount = get_option( 'online_discount_percent', 3 );
 	return floatval( $discount );
 }
 
-// Update function add_online_discount_row để dùng settings
-// Uncomment để dùng version này:
-
-function add_online_discount_row() {
-	$cart_total = WC()->cart->get_subtotal();
-	$discount_percent = get_online_discount_percent();
-	$discount_amount = $cart_total * ( $discount_percent / 100 );
-	
-	if ( $discount_amount <= 0 ) {
+/**
+ * Add custom CSS for discount badge
+ */
+add_action( 'wp_head', 'add_discount_badge_styles' );
+function add_discount_badge_styles() {
+	if ( ! is_cart() && ! is_checkout() ) {
 		return;
 	}
 	?>
-<tr class="online-discount-row">
-	<th>
-		<?php esc_html_e( 'Ưu đãi', 'woodmart' ); ?>
-		<span class="online-badge">ONLINE<?php echo number_format( $discount_percent, 0 ); ?></span>
-	</th>
-	<td data-title="<?php esc_attr_e( 'Ưu đãi', 'woodmart' ); ?>">
-		<strong>-<?php echo wc_price( $discount_amount ); ?></strong>
-	</td>
-</tr>
-
 <style>
-.online-discount-row th {
-	padding: 10px 12px !important;
-}
-
-.online-discount-row td {
-	color: #27ae60;
-	font-weight: 600;
-}
-
-.online-badge {
+/* Badge ONLINE gradient */
+.online-badge-inline {
 	display: inline-block;
-	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	background: rgb(67, 150, 101);
 	color: #fff;
 	padding: 2px 8px;
 	border-radius: 3px;
 	font-size: 11px;
 	font-weight: 700;
 	letter-spacing: 0.5px;
-	margin-left: 8px;
+	margin-left: 5px;
 	vertical-align: middle;
 	box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+}
+
+/* Style cho dòng discount - màu xanh lá */
+.cart_totals tr.fee td .woocommerce-Price-amount,
+.shop_table tr.fee td .woocommerce-Price-amount,
+.woocommerce-checkout-review-order-table tr.fee td .woocommerce-Price-amount {
+	color: #27ae60 !important;
+	font-weight: 600 !important;
+}
+
+/* Label của fee - font weight bình thường */
+.cart_totals tr.fee th,
+.shop_table tr.fee th,
+.woocommerce-checkout-review-order-table tr.fee th {
+	font-weight: normal !important;
 }
 </style>
 <?php
